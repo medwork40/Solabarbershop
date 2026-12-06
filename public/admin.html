@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم الأدمين | SOLA BARBERSHOP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+
+  <!-- 1. ADMIN LOGIN SCREEN (Shown when not authenticated) -->
+  <section class="login-screen" id="adminLoginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-emblem">✂️</div>
+        <h1>SOLA BARBERSHOP</h1>
+        <p>بوابة تسجيل الدخول الخاصة بالأدمين فقط</p>
+      </div>
+
+      <form id="adminLoginForm" class="login-form">
+        <div class="field">
+          <label for="loginUsername">اسم مستخدم الأدمين</label>
+          <input type="text" id="loginUsername" placeholder="admin" autocomplete="username" required />
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">كلمة المرور السرية</label>
+          <div class="pw-wrap">
+            <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required />
+            <button type="button" class="pw-toggle" id="togglePwBtn" aria-label="إظهار كلمة المرور">👁</button>
+          </div>
+        </div>
+
+        <div class="login-error" id="loginErrorMsg" hidden>
+          اسم المستخدم أو كلمة المرور غير صحيحة!
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-block btn-lg" id="loginSubmitBtn">
+          🔐 تسجيل الدخول إلى الداشبورد
+        </button>
+      </form>
+
+      <div class="login-footer-links">
+        <a href="./index.html">← العودة إلى موقع الصالون العام</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FULL ADMIN DASHBOARD (Shown only after valid login) -->
+  <div class="dashboard-shell" id="adminDashboardShell" hidden>
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-brand">
+        <span class="sb-logo">SOLA</span>
+        <small>ADMIN CONTROL PANEL</small>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-tab active" data-tab="overview">
+          <span>📊</span> <span>الإحصائيات والنظرة العامة</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="bookings">
+          <span>📅</span> <span>إدارة الحجوزات</span>
+          <span class="tab-pill" id="badgeBookingsCount">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="products">
+          <span>🛍️</span> <span>المنتوجات والمتجر</span>
+          <span class="tab-pill" id="badgeProductsCount">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="orders">
+          <span>📦</span> <span>طلبات المنتوجات</span>
+          <span class="tab-pill gold" id="badgeOrdersCount">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="services">
+          <span>💈</span> <span>الخدمات والأسعار</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="appearance">
+          <span>🖼️</span> <span>صور وتفاصيل الموقع</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="settings">
+          <span>⚙️</span> <span>إعدادات الموقع والأدمين</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="./index.html" target="_blank" class="btn btn-outline btn-block btn-sm">🌐 معاينة موقع الزبناء</a>
+        <button type="button" class="btn btn-danger btn-block btn-sm" id="adminLogoutBtn">🚪 تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main">
+      <!-- Top Bar -->
+      <header class="admin-topbar">
+        <div class="topbar-right">
+          <button type="button" class="mob-sidebar-btn" id="mobSidebarBtn">☰</button>
+          <div>
+            <h2 id="currentTabTitle">الإحصائيات والنظرة العامة</h2>
+            <small id="todayDateSubtitle">تحديث فوري لجميع بيانات الصالون</small>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="refreshDashboardBtn">🔄 تحديث البيانات</button>
+          <span class="admin-user-pill">👤 <b id="adminNameBadge">admin</b></span>
+        </div>
+      </header>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="kpi-grid">
+          <div class="kpi-card gold-border">
+            <span class="kpi-icon">📅</span>
+            <div>
+              <small>حجوزات اليوم النشطة</small>
+              <strong id="kpiTodayBookings">0</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-icon">✅</span>
+            <div>
+              <small>إجمالي الحجوزات المؤكدة والمكتملة</small>
+              <strong id="kpiActiveBookings">0</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-icon">💰</span>
+            <div>
+              <small>مداخيل الحجوزات</small>
+              <strong class="gold-txt" id="kpiBookingsRev">0 د.م</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-icon">🛍️</span>
+            <div>
+              <small>مبيعات متجر المنتوجات</small>
+              <strong class="gold-txt" id="kpiStoreRev">0 د.م</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-icon">👥</span>
+            <div>
+              <small>عداد الزبناء الظاهر بالموقع</small>
+              <strong id="kpiPublicCounter">0</strong>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-icon">📦</span>
+            <div>
+              <small>طلبات متجر بانتظار التسليم</small>
+              <strong id="kpiPendingOrders">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-split">
+          <div class="panel-box">
+            <div class="panel-head">
+              <h3>📅 أحدث الحجوزات المسجلة</h3>
+              <button type="button" class="btn btn-outline btn-sm" data-goto="bookings">عرض الكل</button>
+            </div>
+            <div id="overviewRecentBookings" class="compact-list"></div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-head">
+              <h3>🛍️ التحكم السريع في المتجر والخدمات</h3>
+              <button type="button" class="btn btn-gold btn-sm" id="quickAddProductBtn">+ إضافة منتوج جديد</button>
+            </div>
+            <div class="quick-actions-grid">
+              <button type="button" class="quick-card-btn" id="quickAddBookingBtn">
+                <span>➕</span>
+                <strong>تسجيل حجز يدوي</strong>
+                <small>إضافة موعد لزبون اتصل هاتفياً</small>
+              </button>
+              <button type="button" class="quick-card-btn" data-goto="products">
+                <span>🧴</span>
+                <strong>إدارة المنتوجات</strong>
+                <small>إضافة وتعديل الصور والأسعار</small>
+              </button>
+              <button type="button" class="quick-card-btn" data-goto="services">
+                <span>✂️</span>
+                <strong>تعديل أسعار الخدمات</strong>
+                <small>التحكم في الخدمات الـ 5</small>
+              </button>
+              <button type="button" class="quick-card-btn" data-goto="appearance">
+                <span>🖼️</span>
+                <strong>صور وتفاصيل الموقع</strong>
+                <small>تغيير صور الواجهة والأجواء والنصوص</small>
+              </button>
+              <button type="button" class="quick-card-btn" data-goto="settings">
+                <span>⚙️</span>
+                <strong>إعدادات الموقع والعداد</strong>
+                <small>أوقات العمل وأيام الإغلاق</small>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BOOKINGS MANAGEMENT -->
+      <section class="tab-panel" id="tab-bookings">
+        <div class="panel-box">
+          <div class="toolbar-row">
+            <div class="filters-wrap">
+              <input type="text" id="bookingSearchFilter" placeholder="ابحث بالاسم، الهاتف، أو الكود SOLA-XXXX..." />
+              <input type="date" id="bookingDateFilter" />
+              <select id="bookingStatusFilter">
+                <option value="all">جميع الحالات</option>
+                <option value="confirmed">مؤكد (قادم)</option>
+                <option value="completed">مكتمل (حضر)</option>
+                <option value="cancelled">ملغى</option>
+              </select>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearBookingFiltersBtn">إعادة ضبط</button>
+            </div>
+            <button type="button" class="btn btn-gold" id="openNewBookingModalBtn">+ إضافة حجز جديد</button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>كود الحجز</th>
+                  <th>الزبون والهاتف</th>
+                  <th>الخدمات</th>
+                  <th>التاريخ والساعة</th>
+                  <th>المبلغ</th>
+                  <th>الحالة</th>
+                  <th>تحكم</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRODUCTS STORE MANAGEMENT -->
+      <section class="tab-panel" id="tab-products">
+        <div class="panel-box">
+          <div class="panel-head">
+            <div>
+              <h3>🛍️ إدارة منتوجات المتجر</h3>
+              <p class="muted-txt">أي منتوج تضيفه أو تعدله هنا يظهر فوراً في متجر الموقع باللغات الثلاث.</p>
+            </div>
+            <button type="button" class="btn btn-gold" id="openAddProductModalBtn">+ إضافة منتوج جديد</button>
+          </div>
+
+          <div class="admin-products-grid" id="adminProductsGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: STORE ORDERS -->
+      <section class="tab-panel" id="tab-orders">
+        <div class="panel-box">
+          <div class="panel-head">
+            <h3>📦 طلبات شراء المنتوجات من الموقع</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>الزبون والهاتف</th>
+                  <th>المنتوجات المطلوبة</th>
+                  <th>المجموع</th>
+                  <th>التاريخ</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SERVICES & PRICES -->
+      <section class="tab-panel" id="tab-services">
+        <div class="panel-box">
+          <div class="panel-head">
+            <div>
+              <h3>💈 التحكم في خدمات الحلاقة والأسعار</h3>
+              <p class="muted-txt">عدّل أسعار الخدمات الخمس أو أضف خدمات جديدة لقسم الحجز.</p>
+            </div>
+            <button type="button" class="btn btn-gold" id="openAddServiceModalBtn">+ إضافة خدمة جديدة</button>
+          </div>
+
+          <div class="admin-services-list" id="adminServicesList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5.5: FULL SITE IMAGES, TEXTS & DETAILS STUDIO -->
+      <section class="tab-panel" id="tab-appearance">
+        <form id="appearanceStudioForm" class="appearance-studio-stack">
+          <!-- 1. Hero Banner Image & Texts -->
+          <div class="panel-box">
+            <div class="panel-head">
+              <div>
+                <h3>🖼️ صورة الواجهة الرئيسية (Hero) والعناوين الترحيبية</h3>
+                <p class="muted-txt">ارفع أي صورة من هاتفك أو حاسوبك وعدّل النصوص الترحيبية — يتم ضغط الصورة وحفظها سحابياً لتظهر مباشرة لجميع الزبناء.</p>
+              </div>
+              <button type="submit" class="btn btn-gold">💾 حفظ ونشر جميع التعديلات فوراً</button>
+            </div>
+
+            <div class="hero-editor-box">
+              <div class="hero-preview-frame">
+                <img id="admHeroPreviewImg" src="./images/hero-salon.jpg" alt="Hero Background Preview" />
+              </div>
+              <div class="hero-editor-controls">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                  <label class="btn btn-gold btn-sm" style="cursor:pointer;">
+                    📷 رفع صورة جديدة للواجهة من جهازك
+                    <input type="file" id="admHeroFileInput" accept="image/*" hidden />
+                  </label>
+                  <button type="button" class="btn btn-ghost btn-sm" id="resetHeroImgBtn">↺ استرجاع الصورة الأصلية</button>
+                </div>
+                <div class="field">
+                  <label>أو رابط مباشر للصورة (اختياري)</label>
+                  <input type="text" id="admHeroUrlInput" dir="ltr" placeholder="hero-salon.jpg أو رابط https://..." />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid-2" style="margin-top:16px;">
+              <div class="field">
+                <label>الشارة العلوية (مثال: طنجة • الفخامة في أدق التفاصيل)</label>
+                <input type="text" id="admHeroBadgeAr" />
+              </div>
+              <div class="field">
+                <label>بداية العنوان الرئيسي (مثال: أسلوبك يبدأ من)</label>
+                <input type="text" id="admHeroTitleStartAr" />
+              </div>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <label>الوصف الترحيبي تحت اسم الصالون</label>
+              <textarea id="admHeroSubtitleAr" rows="2"></textarea>
+            </div>
+
+            <div class="form-grid-2" style="margin-top:12px;">
+              <div class="field">
+                <label>عنوان قسم المتجر</label>
+                <input type="text" id="admStoreTitleAr" />
+              </div>
+              <div class="field">
+                <label>وصف قسم المتجر</label>
+                <input type="text" id="admStoreSubtitleAr" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Salon Vibe Gallery (4 Cards: Image + Title + Description) -->
+          <div class="panel-box">
+            <div class="panel-head">
+              <div>
+                <h3>📸 صور ونصوص قسم «أجواء صالوننا» (معرض الصالون)</h3>
+                <p class="muted-txt">تحكم في كل صورة وعنوانها ووصفها أو أضف بطاقات صور جديدة لصالونك.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="addVibeCardBtn">+ إضافة صورة جديدة للمعرض</button>
+            </div>
+
+            <div id="adminVibeCardsEditor" class="adm-vibe-editor-grid"></div>
+          </div>
+
+          <!-- 3. FAQ Editor & Exact Map Coordinates -->
+          <div class="panel-box">
+            <div class="panel-head">
+              <div>
+                <h3>❓ الأسئلة الشائعة وإحداثيات خريطة المحل</h3>
+                <p class="muted-txt">عدّل الأسئلة والأجوبة الظاهرة للزبناء أو حدّث إحداثيات Google Maps.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="addFaqItemBtn">+ إضافة سؤال وجواب جديد</button>
+            </div>
+
+            <div class="form-grid-2" style="margin-bottom:16px;">
+              <div class="field">
+                <label>إحداثيات موقع الصالون على الخريطة (Latitude,Longitude)</label>
+                <input type="text" id="admMapCoords" dir="ltr" placeholder="35.758891,-5.848048" />
+              </div>
+              <div class="field">
+                <label>اسم حساب الإنستغرام الظاهر (@barbershopsola)</label>
+                <input type="text" id="admInstaHandle" dir="ltr" placeholder="@barbershopsola" />
+              </div>
+            </div>
+
+            <div id="adminFaqEditorList" class="adm-faq-editor-list"></div>
+
+            <button type="submit" class="btn btn-gold btn-block" style="margin-top:18px;">
+              💾 حفظ ونشر جميع الصور والنصوص والتفاصيل على الموقع مباشرة
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 6: FULL SITE SETTINGS & ADMIN CREDENTIALS -->
+      <section class="tab-panel" id="tab-settings">
+        <div class="settings-grid">
+          <!-- General & Booking Controls -->
+          <form class="panel-box" id="generalSettingsForm">
+            <div class="panel-head">
+              <h3>🌐 إعدادات الصالون والحجز والعداد</h3>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label>اسم الصالون</label>
+                <input type="text" id="setSalonName" required />
+              </div>
+              <div class="field">
+                <label>الرقم الأساسي لعداد الزبناء بالموقع</label>
+                <input type="number" id="setBaseCounter" min="0" required />
+              </div>
+              <div class="field">
+                <label>رقم الهاتف الظاهر بالموقع</label>
+                <input type="text" id="setPhoneDisplay" dir="ltr" required />
+              </div>
+              <div class="field">
+                <label>رقم الواتساب (بدون + لاستقبال الرسائل)</label>
+                <input type="text" id="setWhatsappNumber" dir="ltr" required />
+              </div>
+              <div class="field">
+                <label>رابط صفحة الإنستغرام</label>
+                <input type="url" id="setInstagramUrl" dir="ltr" />
+              </div>
+              <div class="field">
+                <label>حالة استقبال الحجوزات بالموقع</label>
+                <select id="setBookingEnabled">
+                  <option value="true">مفعل — الموقع يستقبل الحجوزات</option>
+                  <option value="false">متوقف مؤقتاً</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:14px;">
+              <label>إغلاق أيام معينة (عطلة / صيانة) — أضف تاريخ لإغلاق الحجز فيه</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input type="date" id="blockDatePicker" style="max-width:220px;" />
+                <button type="button" class="btn btn-outline btn-sm" id="addBlockedDateBtn">+ إغلاق هذا اليوم</button>
+              </div>
+              <div class="blocked-dates-chips" id="blockedDatesChips"></div>
+            </div>
+
+            <div class="panel-head" style="margin-top:22px;">
+              <h3>🕒 أوقات العمل الأسبوعية</h3>
+            </div>
+            <div id="adminWorkingHoursEditor" class="wh-editor-list"></div>
+
+            <button type="submit" class="btn btn-gold btn-block" style="margin-top:18px;">💾 حفظ جميع إعدادات الموقع</button>
+          </form>
+
+          <!-- Right Column: Telegram Instant Bot Notifications + Admin Security -->
+          <div style="display:flex;flex-direction:column;gap:18px;align-self:start;">
+            <!-- Telegram Bot Live Alerts Card -->
+            <form class="panel-box" id="telegramSettingsForm" style="border-color:rgba(56,189,248,0.38);">
+              <div class="panel-head" style="margin-bottom:10px;">
+                <h3>✈️ إشعارات تيليجرام الفورية (Telegram Bot)</h3>
+              </div>
+              <p class="muted-txt" style="margin-bottom:12px;line-height:1.6;">
+                توصل بإشعار فوري على هاتفك في <b>Telegram</b> بمجرد أن يحجز زبون موعداً في الصالون أو يطلب منتوجات من المتجر أو يلغي حجزه!
+              </p>
+
+              <div style="background:rgba(56,189,248,0.08);border:1px dashed rgba(56,189,248,0.35);border-radius:12px;padding:11px 13px;font-size:0.82rem;margin-bottom:14px;line-height:1.7;">
+                <strong style="color:#7dd3fc;">طريقة الربط في 30 ثانية:</strong><br/>
+                1️⃣ افتح تيليجرام وابحث عن <b>@BotFather</b> وأرسل له <code dir="ltr">/newbot</code> ليعطيك الكود (<b>Bot Token</b>).<br/>
+                2️⃣ ادخل للبوت الجديد ديالك واضغط <b>Start</b> (أرسل له أي كلمة مثل سلام).<br/>
+                3️⃣ الصق الـ <b>Token</b> أسفله واضغط <b>«🔍 جلب Chat ID تلقائياً»</b> ثم اضغط حفظ!
+              </div>
+
+              <div class="field-inline" style="margin-bottom:12px;">
+                <input type="checkbox" id="tgEnabledCheck" checked />
+                <label for="tgEnabledCheck">تفعيل استقبال إشعارات الحجوزات والمبيعات على تيليجرام</label>
+              </div>
+
+              <div class="field">
+                <label>كود البوت (Telegram Bot Token)</label>
+                <input type="text" id="tgBotTokenInput" dir="ltr" placeholder="1234567890:AAHxyz..." autocomplete="off" />
+              </div>
+
+              <div class="field" style="margin-top:10px;">
+                <label>معرّف المحادثة (Chat ID)</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input type="text" id="tgChatIdInput" dir="ltr" placeholder="مثال: 548291034" style="flex:1;min-width:150px;" />
+                  <button type="button" class="btn btn-outline btn-sm" id="detectTgChatIdBtn">🔍 جلب Chat ID تلقائياً</button>
+                </div>
+                <small id="tgDetectStatusMsg" class="muted-txt" style="display:block;margin-top:5px;"></small>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+                <button type="submit" class="btn btn-gold" style="flex:1;">💾 حفظ إعدادات تيليجرام</button>
+                <button type="button" class="btn btn-outline" id="testTgAlertBtn">🔔 إرسال إشعار تجريبي</button>
+              </div>
+            </form>
+
+            <!-- Admin Password & Security -->
+            <form class="panel-box" id="adminCredentialsForm">
+              <div class="panel-head">
+                <h3>🔐 حماية حساب الأدمين</h3>
+              </div>
+              <p class="muted-txt" style="margin-bottom:14px;">يمكنك تغيير اسم المستخدم وكلمة المرور الخاصة بلوحة التحكم في أي وقت.</p>
+
+              <div class="field">
+                <label>اسم مستخدم الأدمين الجديد</label>
+                <input type="text" id="credNewUsername" required />
+              </div>
+              <div class="field">
+                <label>كلمة المرور الحالية (للتأكيد)</label>
+                <input type="password" id="credCurrentPassword" required />
+              </div>
+              <div class="field">
+                <label>كلمة المرور الجديدة</label>
+                <input type="password" id="credNewPassword" placeholder="اتركها فارغة إن أردت تغيير الاسم فقط" />
+              </div>
+
+              <button type="submit" class="btn btn-outline btn-block" style="margin-top:14px;">تحديث بيانات دخول الأدمين</button>
+            </form>
+
+            <!-- Ads.txt & Google AdSense Verification -->
+            <form class="panel-box" id="adsSettingsForm">
+              <div class="panel-head" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <h3>📢 ملف الإعلانات والتحقق الرسمي (ads.txt)</h3>
+                <a href="/ads.txt" target="_blank" class="btn btn-outline btn-sm" dir="ltr">/ads.txt ↗</a>
+              </div>
+              <p class="muted-txt" style="margin-bottom:12px;">يُعرض هذا المحتوى رسمياً على الرابط الجذري <code>/ads.txt</code> للتحقق من ملكية الدومين في Google AdSense وشبكات الإعلانات.</p>
+
+              <div class="field">
+                <label>معرّف ناشر جوجل أدسنس (Publisher ID — اختياري)</label>
+                <input type="text" id="adsenseClientInput" dir="ltr" placeholder="ca-pub-0000000000000000" />
+              </div>
+              <div class="field">
+                <label>محتوى ملف <code>ads.txt</code> الرسمي</label>
+                <textarea id="adsTxtContentInput" rows="3" dir="ltr" placeholder="google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-gold btn-block" style="margin-top:12px;">💾 حفظ وتحديث ملف ads.txt فوراً</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD / EDIT PRODUCT -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="productModalTitle">إضافة منتوج جديد</h3>
+        <button type="button" class="close-x" data-close="productModal">✕</button>
+      </div>
+
+      <form id="productForm" class="modal-form">
+        <input type="hidden" id="prodIdInput" />
+
+        <div class="img-upload-row">
+          <img id="prodPreviewImg" src="./images/prod-pomade.jpg" alt="Preview" />
+          <div style="flex:1;">
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;margin-bottom:8px;">
+              📷 رفع صورة من جهازك
+              <input type="file" id="prodImageFileInput" accept="image/*" hidden />
+            </label>
+            <input type="text" id="prodImageUrlInput" dir="ltr" placeholder="أو رابط الصورة ./images/prod-pomade.jpg" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label>اسم المنتوج (بالعربية) *</label>
+            <input type="text" id="prodNameAr" required />
+          </div>
+          <div class="field">
+            <label>اسم المنتوج (بالفرنسية)</label>
+            <input type="text" id="prodNameFr" placeholder="اختياري (ينسخ تلقائياً إن تُرك فارغاً)" />
+          </div>
+          <div class="field">
+            <label>اسم المنتوج (بالدارجة اللاتينية)</label>
+            <input type="text" id="prodNameMa" placeholder="اختياري" />
+          </div>
+          <div class="field">
+            <label>شارة مميزة (مثال: الأكثر مبيعاً / جديد)</label>
+            <input type="text" id="prodTagAr" placeholder="جديد" />
+          </div>
+          <div class="field">
+            <label>السعر بالدرهم (DH) *</label>
+            <input type="number" id="prodPrice" min="1" required />
+          </div>
+          <div class="field">
+            <label>الكمية المتوفرة (المخزون)</label>
+            <input type="number" id="prodStock" min="0" value="20" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>وصف المنتوج (بالعربية)</label>
+          <textarea id="prodDescAr" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label>وصف المنتوج (بالفرنسية / الدارجة - اختياري)</label>
+          <textarea id="prodDescFr" rows="2"></textarea>
+        </div>
+
+        <div class="field-inline">
+          <input type="checkbox" id="prodActiveCheck" checked />
+          <label for="prodActiveCheck">إظهار هذا المنتوج في متجر الموقع للزبناء</label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-gold">💾 حفظ المنتوج</button>
+          <button type="button" class="btn btn-ghost" data-close="productModal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT SERVICE -->
+  <div class="modal-backdrop" id="serviceModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="serviceModalTitle">تعديل الخدمة</h3>
+        <button type="button" class="close-x" data-close="serviceModal">✕</button>
+      </div>
+
+      <form id="serviceForm" class="modal-form">
+        <input type="hidden" id="srvIdInput" />
+        <div class="form-grid-2">
+          <div class="field">
+            <label>أيقونة الخدمة</label>
+            <input type="text" id="srvIcon" value="✂️" />
+          </div>
+          <div class="field">
+            <label>السعر بالدرهم (DH) *</label>
+            <input type="number" id="srvPrice" min="1" required />
+          </div>
+          <div class="field">
+            <label>المدة بالدقائق *</label>
+            <input type="number" id="srvDuration" min="5" value="30" required />
+          </div>
+          <div class="field">
+            <label>الاسم بالعربية *</label>
+            <input type="text" id="srvNameAr" required />
+          </div>
+          <div class="field">
+            <label>الاسم بالفرنسية</label>
+            <input type="text" id="srvNameFr" />
+          </div>
+          <div class="field">
+            <label>الاسم بالدارجة اللاتينية</label>
+            <input type="text" id="srvNameMa" />
+          </div>
+        </div>
+        <div class="field">
+          <label>وصف الخدمة بالعربية</label>
+          <textarea id="srvDescAr" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label>وصف الخدمة بالفرنسية / الدارجة (اختياري)</label>
+          <textarea id="srvDescFr" rows="2"></textarea>
+        </div>
+        <div class="field-inline">
+          <input type="checkbox" id="srvActiveCheck" checked />
+          <label for="srvActiveCheck">تفعيل الخدمة في نموذج الحجز بالموقع</label>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-gold">💾 حفظ الخدمة</button>
+          <button type="button" class="btn btn-ghost" data-close="serviceModal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT BOOKING -->
+  <div class="modal-backdrop" id="bookingModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="bookingModalTitle">تسجيل / تعديل حجز</h3>
+        <button type="button" class="close-x" data-close="bookingModal">✕</button>
+      </div>
+
+      <form id="adminBookingForm" class="modal-form">
+        <input type="hidden" id="bkIdInput" />
+        <div class="form-grid-2">
+          <div class="field">
+            <label>اسم الزبون *</label>
+            <input type="text" id="bkName" required />
+          </div>
+          <div class="field">
+            <label>رقم الهاتف *</label>
+            <input type="tel" id="bkPhone" dir="ltr" required />
+          </div>
+          <div class="field">
+            <label>تاريخ الموعد *</label>
+            <input type="date" id="bkDate" required />
+          </div>
+          <div class="field">
+            <label>الساعة *</label>
+            <input type="time" id="bkTime" value="15:00" required />
+          </div>
+          <div class="field">
+            <label>المبلغ الإجمالي (DH)</label>
+            <input type="number" id="bkTotalPrice" min="0" value="70" />
+          </div>
+          <div class="field">
+            <label>حالة الحجز</label>
+            <select id="bkStatus">
+              <option value="confirmed">مؤكد</option>
+              <option value="completed">مكتمل (حضر)</option>
+              <option value="cancelled">ملغى</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>الخدمات المختارة</label>
+          <div class="checkbox-services-wrap" id="bkServicesCheckboxes"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-gold">💾 حفظ الحجز</button>
+          <button type="button" class="btn btn-ghost" data-close="bookingModal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-toast" id="adminToast" hidden></div>
+
+  <script src="./images-data.js"></script>
+  <script src="./standalone-api.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

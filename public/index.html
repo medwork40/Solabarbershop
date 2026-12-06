@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLA BARBERSHOP | صالون الحلاقة الاحترافي — طنجة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Header / Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12 11L24 25M24 11L12 25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="11" cy="26" r="2.6" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="25" cy="26" r="2.6" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">SOLA</span>
+          <span class="brand-sub">BARBERSHOP</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#booking" data-i18n="nav.booking">احجز موعدك</a>
+        <a href="#video-guide" data-i18n="nav.howItWorks">فيديو الشرح</a>
+        <a href="#vibe" data-i18n="nav.vibe">أجواء صالوننا</a>
+        <a href="#hours" data-i18n="nav.hours">أوقات العمل</a>
+        <a href="#cancel-booking" data-i18n="nav.cancel">إلغاء الحجز</a>
+        <a href="#store" data-i18n="nav.store">متجر المنتوجات</a>
+        <a href="#faq" data-i18n="nav.faq">الأسئلة الشائعة</a>
+        <a href="#location" data-i18n="nav.location">الموقع والتواصل</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Store Quick Button right next to Language Switcher -->
+        <a href="#store" class="store-top-btn" id="storeTopNavBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span data-i18n="booking.storeTopBtn">المتجر</span>
+        </a>
+
+        <!-- 3-Language Switcher: Arabic, French, Darija (Latin) -->
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="ar">العربية</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="ma">Darija</button>
+        </div>
+
+        <!-- Cart Button -->
+        <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Shopping Cart">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-bg" style="background-image: url('./images/hero-salon.jpg');"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="pill-badge">
+          <span class="pulse-dot"></span>
+          <span data-i18n="hero.badge">طنجة • الفخامة في أدق التفاصيل</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-i18n="hero.titleStart">أسلوبك يبدأ من</span>
+          <span class="gold-gradient-text" data-i18n="hero.titleGold">SOLA BARBERSHOP</span>
+        </h1>
+
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          تجربة حلاقة وعناية رجالية استثنائية تجمع بين الحرفية العالية، الأجواء الراقية، والحجز الفوري بالوقت الحقيقي.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#booking" class="btn btn-gold btn-lg">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span data-i18n="hero.ctaBook">احجز موعدك الآن</span>
+          </a>
+
+          <a href="#video-guide" class="btn btn-outline btn-lg">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <span data-i18n="hero.ctaVideo">طريقة الحجز (فيديو)</span>
+          </a>
+
+          <a href="#cancel-booking" class="btn btn-ghost">
+            <span data-i18n="hero.ctaCancel">إدارة / إلغاء حجز</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Dedicated Window: Live Booked Clients Counter -->
+      <div class="counter-window-card">
+        <div class="counter-window-header">
+          <div class="live-indicator">
+            <span class="live-ping"></span>
+            <span data-i18n="hero.liveNow">تحديث مباشر</span>
+          </div>
+          <span class="salon-tag">SOLA • TANGER</span>
+        </div>
+
+        <div class="counter-main-display">
+          <p class="counter-label" data-i18n="hero.liveCounterTitle">عداد الزبناء الذين حجزوا معنا</p>
+          <div class="counter-number-wrap">
+            <span class="counter-number" id="heroTotalBooked">0</span>
+          </div>
+          <p class="counter-sub" data-i18n="hero.liveCounterSub">حجز مؤكد عبر المنصة</p>
+        </div>
+
+        <div class="counter-mini-stats">
+          <div class="mini-stat-box">
+            <span class="mini-stat-val" id="heroTodayBooked">0</span>
+            <span class="mini-stat-lbl" data-i18n="hero.todayBooked">حجوزات اليوم النشطة</span>
+          </div>
+          <div class="mini-stat-box">
+            <span class="mini-stat-val" dir="ltr">4.9 ★</span>
+            <span class="mini-stat-lbl" data-i18n="counterWindow.satisfactionLabel">نسبة رضا الزبناء</span>
+          </div>
+        </div>
+
+        <div class="counter-social-quick">
+          <a href="https://wa.me/212715962484" target="_blank" rel="noopener" class="quick-social-pill whatsapp" dir="ltr">
+            <span>WhatsApp</span>
+            <span>+212 715-962484</span>
+          </a>
+          <a href="https://www.instagram.com/barbershopsola" target="_blank" rel="noopener" class="quick-social-pill insta" dir="ltr">
+            <span>@barbershopsola</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Booking Section (Luxury 4-Step Wizard Card matching User Design) -->
+  <section class="section booking-section" id="booking">
+    <div class="container">
+      <div class="wizard-outer-card" id="bookingWizardCard">
+        <!-- Top Header of Booking Card -->
+        <div class="wizard-head-center">
+          <h2 class="wizard-gold-title" data-i18n="booking.wizardMainTitle">احجز موعدك</h2>
+          <p class="wizard-sub-caption" data-i18n="booking.wizardSubTitle">اتبع الخطوات الأربع البسيطة</p>
+
+          <!-- Real Live "Booked Before You" Pill with green live dot & user-check icon -->
+          <div class="wizard-live-ahead-pill" id="wizardLiveAheadPill">
+            <span class="wiz-green-dot-wrap"><span class="wiz-green-dot"></span></span>
+            <svg class="wiz-user-check-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M10 12a4 4 0 100-8 4 4 0 000 8zm0 2c-4.42 0-8 1.79-8 4v2h11.5v-2c0-.73.21-1.41.58-2.01A13.6 13.6 0 0010 14zm10.3-1.7l-3.89 3.89-1.71-1.71-1.41 1.41 3.12 3.12 5.3-5.3-1.41-1.41z"/>
+            </svg>
+            <strong class="wiz-ahead-num" id="wizardPeopleAheadNum">0</strong>
+            <span class="wiz-ahead-lbl" id="wizardPeopleAheadLabel" data-i18n="booking.bookedBeforeYouSuffix">زبون حجزوا قبلك</span>
+          </div>
+
+          <div class="wizard-mini-clock">
+            <span>🕒</span>
+            <span data-i18n="booking.liveClockLabel">التوقيت الحقيقي الآن (طنجة):</span>
+            <strong id="liveMoroccoClock" dir="ltr">--:--:--</strong>
+          </div>
+        </div>
+
+        <!-- Inner Framed Wizard Stage Box -->
+        <div class="wizard-inner-box">
+          <!-- 4 Horizontal Segmented Progress Bars -->
+          <div class="wizard-seg-bars" id="wizardSegBars">
+            <button type="button" class="wiz-seg active" data-wiz-goto="1" aria-label="Step 1"></button>
+            <button type="button" class="wiz-seg" data-wiz-goto="2" aria-label="Step 2"></button>
+            <button type="button" class="wiz-seg" data-wiz-goto="3" aria-label="Step 3"></button>
+            <button type="button" class="wiz-seg" data-wiz-goto="4" aria-label="Step 4"></button>
+          </div>
+
+          <!-- Active Step Title + Fraction Pill (e.g. 4 / 1) -->
+          <div class="wizard-stage-top">
+            <h3 class="wizard-stage-title" id="wizardStageTitle">اختر الخدمة</h3>
+            <span class="wizard-step-fraction" id="wizardStepFraction" dir="ltr">4 / 1</span>
+          </div>
+
+          <!-- PANE 1: Choose Services (2-Column Compact Luxury Cards) -->
+          <div class="wizard-pane active" id="wizardPane1" data-pane="1">
+            <div class="wiz-services-grid" id="servicesGrid">
+              <!-- Populated dynamically via JS -->
+            </div>
+            <div class="wiz-selection-mini-bar" id="wizStep1SummaryBar">
+              <span id="wizStep1DurationTxt">⏱ 35 دقيقة</span>
+              <strong id="wizStep1TotalTxt">70 د.م</strong>
+            </div>
+          </div>
+
+          <!-- PANE 2: Choose Day & Month Underneath -->
+          <div class="wizard-pane" id="wizardPane2" data-pane="2" hidden>
+            <div class="wiz-cal-head">
+              <span class="active-month-subtitle" id="calendarMonthBanner">--</span>
+              <div class="calendar-nav-arrows" dir="ltr">
+                <button type="button" class="cal-arrow-btn" id="calPrevBtn" aria-label="Previous days">‹</button>
+                <button type="button" class="cal-arrow-btn" id="calNextBtn" aria-label="Next days">›</button>
+              </div>
+            </div>
+
+            <div class="pro-days-carousel" id="daysStrip">
+              <!-- Populated dynamically with Day + Month Underneath -->
+            </div>
+
+            <div class="selected-day-highlight-bar" id="selectedDayBanner">
+              <span class="cal-pin-icon">📅</span>
+              <span id="selectedDayBannerText">--</span>
+            </div>
+          </div>
+
+          <!-- PANE 3: Choose Real Time Slot (11:00 AM - 10:00 PM) -->
+          <div class="wizard-pane" id="wizardPane3" data-pane="3" hidden>
+            <div class="wiz-slots-top">
+              <span id="wizChosenDayInStep3">--</span>
+              <span class="free-slots-pill" id="freeSlotsCounterPill">--</span>
+            </div>
+            <div class="grouped-time-periods" id="timeSlotsGrid">
+              <!-- Populated dynamically grouped into Morning / Afternoon / Evening -->
+            </div>
+          </div>
+
+          <!-- PANE 4: Client Name, Phone & Live Summary Recap -->
+          <div class="wizard-pane" id="wizardPane4" data-pane="4" hidden>
+            <div class="summary-datetime-showcase">
+              <div class="sdt-col">
+                <small data-i18n="booking.dateSelectedLabel">التاريخ المختار:</small>
+                <strong id="summaryDateVal">--</strong>
+              </div>
+              <div class="sdt-divider"></div>
+              <div class="sdt-col time-col">
+                <small data-i18n="booking.timeSelectedLabel">الساعة المختارة:</small>
+                <strong id="summaryTimeVal" dir="ltr">--:--</strong>
+              </div>
+            </div>
+
+            <div class="summary-selected-services" id="summaryServicesList"></div>
+
+            <div class="client-inputs-grid" style="margin-bottom: 16px;">
+              <div class="form-group">
+                <label for="bookingNameInput" data-i18n="booking.nameLabel">الاسم الكامل لمن يحجز</label>
+                <input type="text" id="bookingNameInput" autocomplete="name" required />
+              </div>
+              <div class="form-group">
+                <label for="bookingPhoneInput" data-i18n="booking.phoneLabel">رقم الهاتف</label>
+                <input type="tel" id="bookingPhoneInput" dir="ltr" autocomplete="tel" required />
+              </div>
+            </div>
+
+            <div class="summary-info-rows">
+              <div class="summary-row">
+                <span data-i18n="booking.durationTotalLabel">المدة التقريبية:</span>
+                <strong id="summaryDurationVal">35 دقيقة</strong>
+              </div>
+              <div class="summary-row">
+                <span data-i18n="booking.peopleAheadLabel">أشخاص قبلك الآن:</span>
+                <strong class="queue-val-gold" id="summaryQueueRowVal">0</strong>
+              </div>
+              <div class="summary-row total-row">
+                <span data-i18n="booking.totalLabel">المجموع التقديري:</span>
+                <strong class="gold-price" id="summaryTotalVal">0 د.م</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-error-msg" id="bookingErrorMsg" hidden></div>
+
+          <!-- Wizard Bottom Navigation Buttons -->
+          <div class="wizard-nav-footer">
+            <button type="button" class="wiz-prev-btn" id="wizardPrevBtn" hidden>
+              <span data-i18n="booking.prevStepBtn">السابق</span>
+            </button>
+
+            <button type="button" class="wiz-next-btn" id="wizardNextBtn">
+              <span data-i18n="booking.nextStepBtn">التالي</span>
+            </button>
+
+            <button type="button" class="btn btn-gold btn-lg wiz-confirm-btn" id="confirmBookingBtn" hidden>
+              <span data-i18n="booking.submitBtn">تأكيد وتسجيل الحجز الآن</span>
+            </button>
+          </div>
+
+          <p class="summary-screenshot-hint" id="wizScreenshotHintWrap" hidden>
+            📸 <span id="screenshotHintInline">عند تأكيد الحجز ستظهر تذكرتك الخاصة لالتقاط الشاشة</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Automatic Phone Frame Video Tutorial Section -->
+  <section class="section video-guide-section" id="video-guide">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="videoGuide.badge">شرح تفاعلي تلقائي</span>
+        <h2 class="section-title" data-i18n="videoGuide.title">شاهد كيفية الحجز خطوة بخطوة</h2>
+        <p class="section-subtitle" data-i18n="videoGuide.subtitle">
+          عرض فيديو توضيحي تلقائي داخل إطار الهاتف يشرح طريقة الحجز والتقاط الشاشة في ثوانٍ
+        </p>
+      </div>
+
+      <div class="video-guide-layout">
+        <!-- Realistic Smartphone Frame with Auto-playing Video Simulation -->
+        <div class="phone-showcase-wrap">
+          <div class="phone-frame">
+            <div class="phone-side-btn btn-vol-up"></div>
+            <div class="phone-side-btn btn-vol-down"></div>
+            <div class="phone-side-btn btn-power"></div>
+
+            <div class="phone-bezel">
+              <!-- Dynamic Island -->
+              <div class="phone-notch">
+                <span class="notch-cam"></span>
+                <span class="notch-speaker"></span>
+              </div>
+
+              <!-- Phone Status Bar -->
+              <div class="phone-statusbar" dir="ltr">
+                <span id="phoneMockTime">14:30</span>
+                <span class="phone-auto-pill">● AUTO VIDEO</span>
+                <span>5G 100%</span>
+              </div>
+
+              <!-- Phone Animated Screen Viewport -->
+              <div class="phone-screen-viewport" id="phoneVideoViewport">
+                <!-- Screenshot Flash Effect Layer -->
+                <div class="phone-screenshot-flash" id="phoneScreenshotFlash"></div>
+
+                <!-- Animated Touch Pointer -->
+                <div class="phone-touch-cursor" id="phoneTouchCursor"></div>
+
+                <div class="phone-app-header">
+                  <span class="p-logo">SOLA BARBERSHOP</span>
+                  <span class="p-step-pill" id="phoneStepIndicator">1 / 4</span>
+                </div>
+
+                <!-- Scene 1: Choose Services -->
+                <div class="phone-scene active" data-scene="0">
+                  <div class="p-scene-title" id="pSceneTitle1">1. اختر الخدمات</div>
+                  <div class="p-mock-card selected-anim" id="pMockSrv1">
+                    <span>✂️ <b id="pSrvLabel1">حلاقة رأس</b></span>
+                    <span class="p-check">✓</span>
+                  </div>
+                  <div class="p-mock-card selected-anim-delay" id="pMockSrv2">
+                    <span>🪒 <b id="pSrvLabel2">حلاقة لحية</b></span>
+                    <span class="p-check">✓</span>
+                  </div>
+                  <div class="p-mock-card">
+                    <span>✨ <b id="pSrvLabel3">تنظيف بشرة</b></span>
+                    <span class="p-circle"></span>
+                  </div>
+                  <div class="p-mock-card">
+                    <span>💎 <b id="pSrvLabel5">بروتين الشعر</b></span>
+                    <span class="p-circle"></span>
+                  </div>
+                </div>
+
+                <!-- Scene 2: Choose Day (with Month below) & Time -->
+                <div class="phone-scene" data-scene="1">
+                  <div class="p-scene-title" id="pSceneTitle2">2. اختر اليوم والشهر والساعة</div>
+                  <div class="p-days-row">
+                    <div class="p-day-chip">
+                      <small>الجمعة</small>
+                      <strong>04</strong>
+                      <em>دجنبر</em>
+                    </div>
+                    <div class="p-day-chip active-pulse">
+                      <small id="pMockDayName">السبت</small>
+                      <strong>05</strong>
+                      <em id="pMockMonthName">دجنبر</em>
+                    </div>
+                    <div class="p-day-chip">
+                      <small>الأحد</small>
+                      <strong>06</strong>
+                      <em>دجنبر</em>
+                    </div>
+                  </div>
+                  <div class="p-times-row" dir="ltr">
+                    <span class="p-time-chip">15:00</span>
+                    <span class="p-time-chip active-pulse">16:30</span>
+                    <span class="p-time-chip">17:00</span>
+                    <span class="p-time-chip">18:30</span>
+                  </div>
+                </div>
+
+                <!-- Scene 3: Enter Name & Phone & Submit -->
+                <div class="phone-scene" data-scene="2">
+                  <div class="p-scene-title" id="pSceneTitle3">3. الاسم ورقم الهاتف</div>
+                  <div class="p-input-mock">
+                    <small id="pNameLbl">الاسم</small>
+                    <div class="p-typing-text" id="pMockClientName">أمين الطنجاوي</div>
+                  </div>
+                  <div class="p-input-mock" dir="ltr">
+                    <small>Phone</small>
+                    <div class="p-typing-text">+212 6 61 88 92 10</div>
+                  </div>
+                  <div class="p-submit-mock-btn" id="pMockSubmitBtn">
+                    تأكيد وتسجيل الحجز ✓
+                  </div>
+                </div>
+
+                <!-- Scene 4: Ticket Popup & Take Screenshot -->
+                <div class="phone-scene" data-scene="3">
+                  <div class="p-ticket-popup">
+                    <div class="p-screenshot-banner" id="pMockScreenshotBanner">
+                      📸 التقط شاشة لتذكرتك الآن!
+                    </div>
+                    <div class="p-ticket-box">
+                      <div class="p-ticket-code">SOLA-7492</div>
+                      <div class="p-ticket-meta" id="pTicketMetaText">حلاقة رأس + لحية • 16:30</div>
+                      <div class="p-mini-qr">
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                        <span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Video Progress Bar & Controls inside Phone Bottom -->
+                <div class="phone-video-footer">
+                  <div class="phone-progress-track">
+                    <div class="phone-progress-fill" id="phoneVideoProgress"></div>
+                  </div>
+                  <div class="phone-controls-row">
+                    <button type="button" class="phone-ctrl-btn" id="toggleVideoPlayBtn">⏸</button>
+                    <span class="phone-auto-caption" data-i18n="videoGuide.autoPlayTag">تشغيل تلقائي مستمر</span>
+                    <button type="button" class="phone-ctrl-btn" id="restartVideoBtn">↺</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Interactive Cards synced with the Phone Video -->
+        <div class="video-steps-column">
+          <div class="video-steps-list" id="videoStepsList">
+            <!-- Populated and highlighted in sync with auto video -->
+          </div>
+          <div class="video-cta-row">
+            <a href="#booking" class="btn btn-gold btn-lg" data-i18n="hero.ctaBook">احجز موعدك الآن</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Salon Vibe Gallery Section -->
+  <section class="section vibe-section" id="vibe">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="vibe.badge">جولة داخل الصالون</span>
+        <h2 class="section-title" data-i18n="vibe.title">أجواء صالوننا — Sola Barbershop</h2>
+        <p class="section-subtitle" data-i18n="vibe.subtitle">
+          مساحة صممت خصيصاً لراحتك: إضاءة دافئة، مقاعد جلدية مريحة، تعقيم فائق، وضيافة تليق بك في قلب طنجة.
+        </p>
+      </div>
+
+      <div class="vibe-gallery-grid" id="vibeGalleryGrid">
+        <!-- Populated dynamically with images & translated titles -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Working Days & Working Hours Section -->
+  <section class="section hours-section" id="hours">
+    <div class="container">
+      <div class="hours-wrapper-card">
+        <div class="hours-header-col">
+          <span class="section-badge" data-i18n="hours.badge">مواعيد استقبال الزبناء</span>
+          <h2 class="section-title" data-i18n="hours.title">أيام العمل وأوقات العمل</h2>
+          <p class="section-subtitle" data-i18n="hours.subtitle">
+            نستقبلكم طيلة أيام الأسبوع بأوقات مرنة تناسب جدولكم اليومي.
+          </p>
+
+          <div class="open-status-pill" id="salonOpenStatusPill">
+            <span class="status-dot"></span>
+            <strong id="salonOpenStatusText">مفتوح الآن — مرحباً بك</strong>
+          </div>
+
+          <div class="hours-contact-box">
+            <a href="tel:+212715962484" class="phone-call-link" dir="ltr">
+              📞 +212 715-962484
+            </a>
+          </div>
+        </div>
+
+        <div class="hours-list-col" id="hoursListCol">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cancel Booking Section -->
+  <section class="section cancel-section" id="cancel-booking">
+    <div class="container">
+      <div class="cancel-card-box">
+        <div class="section-header">
+          <span class="section-badge" data-i18n="cancelSection.badge">إدارة المواعيد بمرونة</span>
+          <h2 class="section-title" data-i18n="cancelSection.title">إلغاء الحجز أو البحث عن موعدك</h2>
+          <p class="section-subtitle" data-i18n="cancelSection.subtitle">
+            طرأ لك ظرف؟ يمكنك البحث عن حجزك برقم الحجز (مثل SOLA-8410) أو برقم هاتفك وإلغاؤه فوراً.
+          </p>
+        </div>
+
+        <form class="cancel-search-bar" id="cancelLookupForm">
+          <input type="text" id="cancelSearchInput" required />
+          <button type="submit" class="btn btn-gold" data-i18n="cancelSection.searchBtn">بحث عن الحجز</button>
+        </form>
+
+        <div class="cancel-results-area" id="cancelResultsArea"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grooming Products Store Section (Directly below Cancel Booking tool) -->
+  <section class="section store-section" id="store">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="store.badge">متجر العناية الرجالية</span>
+        <h2 class="section-title" data-i18n="store.title">متجر منتوجات Sola Barbershop</h2>
+        <p class="section-subtitle" data-i18n="store.subtitle">
+          منتوجات أصلية مختارة بعناية للحفاظ على أناقة شعرك، لحيتك، وبشرتك كل يوم في المنزل.
+        </p>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="faq.badge">كل ما تود معرفته</span>
+        <h2 class="section-title" data-i18n="faq.title">الأسئلة الشائعة</h2>
+        <p class="section-subtitle" data-i18n="faq.subtitle">
+          إجابات واضحة وسريعة حول الحجز، الخدمات، والمنتوجات في Sola Barbershop.
+        </p>
+      </div>
+
+      <div class="faq-accordion" id="faqAccordion">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Map & Social Channels (WhatsApp + Instagram) -->
+  <section class="section location-section" id="location">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="location.badge">تفضل بزيارتنا</span>
+        <h2 class="section-title" data-i18n="location.title">موقع المحل وقنوات التواصل</h2>
+        <p class="section-subtitle" data-i18n="location.subtitle">
+          يسعدنا استقبالكم في صالون Sola Barbershop بطنجة — تواصل معنا مباشرة عبر واتساب أو تابع أحدث القصات على إنستغرام.
+        </p>
+      </div>
+
+      <div class="location-grid">
+        <!-- Interactive Map Box -->
+        <div class="map-card">
+          <div class="map-card-top">
+            <div>
+              <h3 data-i18n="location.mapTitle">خريطة المحل التفاعلية (طنجة)</h3>
+              <p class="coords-text" dir="ltr">35°45'32.0"N 5°50'53.0"W • Tanger</p>
+            </div>
+            <a
+              href="https://www.google.com/maps/place/35%C2%B045'32.0%22N+5%C2%B050'53.0%22W/@35.758891,-5.848048,16z"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-gold btn-sm"
+              data-i18n="location.openMapsBtn"
+            >
+              فتح الموقع في خرائط Google
+            </a>
+          </div>
+          <div class="map-iframe-wrap">
+            <iframe
+              title="Sola Barbershop Map Tangier"
+              src="https://maps.google.com/maps?q=35.758891,-5.848048&hl=fr&z=16&output=embed"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- WhatsApp & Instagram Direct Cards -->
+        <div class="social-contact-col">
+          <!-- WhatsApp Card -->
+          <div class="contact-channel-card whatsapp-card">
+            <div class="channel-icon whatsapp-bg">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.486 2 2 6.486 2 12c0 1.829.496 3.542 1.356 5.019L2 22l5.127-1.344A9.954 9.954 0 0012 22c5.514 0 10-4.486 10-10S17.514 2 12 2z"/>
+              </svg>
+            </div>
+            <div class="channel-body">
+              <h3 data-i18n="location.whatsappCardTitle">تواصل عبر واتساب</h3>
+              <p data-i18n="location.whatsappCardDesc">للاستفسار السريع أو إرسال موقعك المباشر</p>
+              <strong class="channel-phone" dir="ltr">+212 715-962484</strong>
+              <a href="https://wa.me/212715962484" target="_blank" rel="noopener" class="btn btn-whatsapp btn-block">
+                <span data-i18n="location.whatsappBtn">راسلنا على واتساب</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Instagram Card -->
+          <div class="contact-channel-card insta-card">
+            <div class="channel-icon insta-bg">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <div class="channel-body">
+              <h3 data-i18n="location.instaCardTitle">صفحتنا على إنستغرام</h3>
+              <p data-i18n="location.instaCardDesc">شاهد أحدث القصات وأجواء الصالون يومياً @barbershopsola</p>
+              <strong class="channel-handle" dir="ltr">@barbershopsola</strong>
+              <a href="https://www.instagram.com/barbershopsola" target="_blank" rel="noopener" class="btn btn-insta btn-block">
+                <span data-i18n="location.instaBtn">تابعنا على Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>SOLA BARBERSHOP</strong>
+        <span dir="ltr">+212 715-962484 • @barbershopsola</span>
+      </div>
+      <p data-i18n="footer.rights">جميع الحقوق محفوظة © 2026 Sola Barbershop — طنجة، المغرب.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Social Buttons -->
+  <div class="floating-socials">
+    <a href="https://www.instagram.com/barbershopsola" target="_blank" rel="noopener" class="float-btn float-insta" title="Instagram @barbershopsola">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    </a>
+    <a href="https://wa.me/212715962484" target="_blank" rel="noopener" class="float-btn float-whatsapp" title="WhatsApp +212 715-962484">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.486 2 2 6.486 2 12c0 1.829.496 3.542 1.356 5.019L2 22l5.127-1.344A9.954 9.954 0 0012 22c5.514 0 10-4.486 10-10S17.514 2 12 2z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- POPUP MODAL: Booking Confirmed -> TAKE A SCREENSHOT TO PRESENT AT APPOINTMENT -->
+  <div class="modal-backdrop" id="ticketModal" hidden>
+    <div class="modal-dialog ticket-modal-dialog" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close-x" id="closeTicketModalX" aria-label="Close">✕</button>
+
+      <!-- Flashing Screenshot Callout Banner -->
+      <div class="screenshot-alert-box">
+        <div class="screenshot-cam-icon">📸</div>
+        <div>
+          <h3 data-i18n="ticketModal.screenshotAlertTitle">📸 التقط لقطة شاشة (Screenshot) الآن!</h3>
+          <p data-i18n="ticketModal.screenshotAlertDesc">
+            يرجى تصوير هذه النافذة والاحتفاظ بها في هاتفك لتقديمها عند وصولك في الموعد.
+          </p>
+        </div>
+      </div>
+
+      <!-- Luxury Printable / Screenshot-ready VIP Ticket Card -->
+      <div class="vip-ticket-card" id="vipTicketCard">
+        <div class="vip-ticket-top">
+          <div>
+            <span class="vip-brand">SOLA BARBERSHOP</span>
+            <small class="vip-sub" data-i18n="ticketModal.ticketHeader">تذكرة موعد رسمية • VIP PASS</small>
+          </div>
+          <div class="vip-code-badge" id="modalTicketCode" dir="ltr">SOLA-0000</div>
+        </div>
+
+        <div class="vip-ticket-divider">
+          <span class="notch-left"></span>
+          <span class="dashed-line"></span>
+          <span class="notch-right"></span>
+        </div>
+
+        <div class="vip-ticket-body">
+          <div class="vip-info-grid">
+            <div class="vip-field">
+              <span data-i18n="ticketModal.clientLabel">الاسم الكامل</span>
+              <strong id="modalClientName">--</strong>
+            </div>
+            <div class="vip-field">
+              <span data-i18n="ticketModal.phoneLabel">رقم الهاتف</span>
+              <strong id="modalClientPhone" dir="ltr">--</strong>
+            </div>
+            <div class="vip-field">
+              <span data-i18n="ticketModal.dateLabel">اليوم والشهر</span>
+              <strong id="modalDateDisplay">--</strong>
+            </div>
+            <div class="vip-field">
+              <span data-i18n="ticketModal.timeLabel">ساعة الموعد</span>
+              <strong class="gold-time" id="modalTimeDisplay" dir="ltr">--:--</strong>
+            </div>
+          </div>
+
+          <div class="vip-services-box">
+            <span data-i18n="ticketModal.servicesLabel">الخدمات المحجوزة</span>
+            <strong id="modalServicesDisplay">--</strong>
+          </div>
+
+          <!-- Small Live Queue Ahead Badge inside Ticket -->
+          <div class="vip-queue-row" id="modalQueueAheadRow">
+            <span class="q-pulse"></span>
+            <span>👥</span>
+            <strong id="modalQueueAheadDisplay">أنت الأول في هذا الموعد (0 قبلك)</strong>
+          </div>
+
+          <div class="vip-bottom-bar">
+            <div class="vip-total-block">
+              <span data-i18n="ticketModal.totalLabel">المجموع</span>
+              <strong id="modalTotalDisplay">0 DH</strong>
+            </div>
+            <canvas id="ticketQrCanvas" width="76" height="76"></canvas>
+          </div>
+        </div>
+
+        <div class="vip-ticket-foot" data-i18n="ticketModal.addressNote">
+          طنجة — Sola Barbershop • يرجى الحضور قبل الموعد بـ 5 دقائق
+        </div>
+      </div>
+
+      <div class="ticket-modal-actions">
+        <button type="button" class="btn btn-outline btn-notify-bell" id="enableTurnAlertsBtn">
+          <span id="enableTurnAlertsLabel" data-i18n="ticketModal.enableAlertsBtn">🔔 تفعيل إشعار وتنبيهات موعد الحلاقة</span>
+        </button>
+        <button type="button" class="btn btn-gold" id="downloadTicketPngBtn">
+          <span>⬇️</span> <span data-i18n="ticketModal.downloadBtn">حفظ التذكرة كصورة في الهاتف</span>
+        </button>
+        <a href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" id="sendTicketWhatsappBtn">
+          <span data-i18n="ticketModal.whatsappBtn">إرسال التذكرة عبر واتساب</span>
+        </a>
+        <button type="button" class="btn btn-ghost" id="doneTicketBtn" data-i18n="ticketModal.closeBtn">
+          تم، التقطت الشاشة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Store Shopping Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawerBackdrop" hidden>
+    <aside class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 data-i18n="store.cartTitle">سلة المنتوجات</h3>
+        <button type="button" class="modal-close-x" id="closeCartBtn">✕</button>
+      </div>
+
+      <div class="cart-items-container" id="cartItemsContainer"></div>
+
+      <div class="cart-drawer-footer" id="cartDrawerFooter">
+        <div class="cart-total-line">
+          <span data-i18n="store.total">المجموع الكلي:</span>
+          <strong id="cartTotalPrice">0 DH</strong>
+        </div>
+
+        <p class="cart-fill-hint" id="cartFillInfoHint" data-i18n="store.fillInfoAlert">
+          يرجى إدخال الاسم الكامل ورقم الهاتف الصحيح لتأكيد الطلب.
+        </p>
+
+        <input type="text" id="cartCustomerName" class="cart-input" required />
+        <input type="tel" id="cartCustomerPhone" class="cart-input" dir="ltr" required />
+
+        <div class="cart-validation-error" id="cartValidationError" hidden></div>
+
+        <div class="cart-checkout-btns">
+          <button type="button" class="btn btn-whatsapp btn-block" id="checkoutWhatsappBtn" data-i18n="store.checkoutWhatsapp">
+            إتمام الطلب عبر واتساب
+          </button>
+          <button type="button" class="btn btn-gold btn-block" id="checkoutDirectBtn" data-i18n="store.checkoutDirect">
+            تأكيد الطلب مباشرة
+          </button>
+        </div>
+        <div class="cart-order-msg" id="cartOrderMsg" hidden></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Lightbox for Salon Vibe Images -->
+  <div class="modal-backdrop" id="lightboxModal" hidden>
+    <div class="lightbox-inner">
+      <button type="button" class="modal-close-x" id="closeLightboxBtn">✕</button>
+      <img id="lightboxImg" src="" alt="Sola Barbershop Vibe" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Floating Live Appointment Tracker Pill (for customer with an upcoming active booking) -->
+  <div class="client-live-booking-bar" id="clientLiveBookingBar" hidden>
+    <span class="live-bell-dot"></span>
+    <span id="clientLiveBookingText">🔔 موعدك القادم</span>
+  </div>
+
+  <!-- Luxury Full-Screen Customer Turn / Appointment Time Arrival Alert Modal -->
+  <div class="modal-backdrop turn-alert-backdrop" id="turnArrivalModal" hidden>
+    <div class="turn-alert-card">
+      <div class="turn-alert-ring">💈</div>
+      <div class="turn-alert-code" id="turnAlertCodeBadge" dir="ltr">SOLA-0000</div>
+      <h3 class="turn-alert-title" id="turnAlertTitle">💈 حان وقت حلاقتك الآن! الكرسي جاهز لك</h3>
+      <p class="turn-alert-body" id="turnAlertBody">وصل وقت موعدك في Sola Barbershop — تفضل بالدخول، مرحباً بك!</p>
+      <div class="turn-alert-meta" id="turnAlertMeta" dir="ltr">--:--</div>
+      <div class="turn-alert-actions">
+        <button type="button" class="btn btn-gold btn-block" id="dismissTurnAlertBtn" data-i18n="turnAlert.okBtn">
+          حسناً، أنا قادم الآن! ✓
+        </button>
+        <a href="https://www.google.com/maps/place/35%C2%B045'32.0%22N+5%C2%B050'53.0%22W/@35.758891,-5.848048,16z" target="_blank" rel="noopener" class="btn btn-outline btn-block" id="turnAlertMapBtn" data-i18n="turnAlert.mapBtn">
+          📍 موقع الصالون على الخريطة
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toastMsg" hidden></div>
+
+  <script src="./images-data.js"></script>
+  <script src="./standalone-api.js"></script>
+  <script src="./translations.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
