@@ -836,12 +836,6 @@
     if (tgChk) tgChk.checked = s.telegramEnabled !== false;
     if (tgTokenInp) tgTokenInp.value = s.telegramBotToken || '';
     if (tgChatInp) tgChatInp.value = s.telegramChatId || '';
-
-    // Populate Ads.txt & AdSense configuration fields
-    const adsClientInp = document.getElementById('adsenseClientInput');
-    const adsTxtInp = document.getElementById('adsTxtContentInput');
-    if (adsClientInp) adsClientInp.value = s.adsenseClientId || '';
-    if (adsTxtInp) adsTxtInp.value = s.adsTxtContent || 'google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0';
   }
 
   function renderBlockedDatesChips() {
@@ -1368,27 +1362,6 @@
       return ['productModal', 'serviceModal', 'bookingModal'].some(id => {
         const el = document.getElementById(id);
         return el && !el.hidden;
-      });
-    }
-
-    // Save Ads.txt & AdSense Settings
-    const adsForm = document.getElementById('adsSettingsForm');
-    if (adsForm) {
-      adsForm.addEventListener('submit', async e => {
-        e.preventDefault();
-        const adsenseClientId = document.getElementById('adsenseClientInput').value.trim();
-        let adsTxtContent = document.getElementById('adsTxtContentInput').value.trim();
-        if (adsenseClientId && adsenseClientId.includes('pub-') && adsTxtContent.includes('pub-0000000000000000')) {
-          const cleanPub = adsenseClientId.replace(/^ca-/, '');
-          adsTxtContent = `google.com, ${cleanPub}, DIRECT, f08c47fec0942fa0`;
-          document.getElementById('adsTxtContentInput').value = adsTxtContent;
-        }
-        await api('/api/admin/settings', {
-          method: 'PUT',
-          body: JSON.stringify({ adsenseClientId, adsTxtContent })
-        });
-        toast('✅ تم حفظ وتحديث ملف /ads.txt الرسمي بنجاح!');
-        loadDashboard();
       });
     }
 

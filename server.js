@@ -216,19 +216,16 @@ function isValidTimeStr(str) {
   return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(str || ''));
 }
 
-// Official Google AdSense / IAB ads.txt endpoint (always served cleanly as text/plain UTF-8)
+// Official Google AdSense / IAB ads.txt endpoint (managed strictly by developer via public/ads.txt or ADS_TXT_PUBLISHER_LINE env var — hidden from client Admin UI!)
 app.get('/ads.txt', (req, res) => {
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-  const store = loadStore();
-  const customAdsTxt = store.settings && store.settings.adsTxtContent;
-  if (customAdsTxt && String(customAdsTxt).trim()) {
-    return res.send(String(customAdsTxt).trim() + '\n');
+  if (process.env.ADS_TXT_PUBLISHER_LINE && String(process.env.ADS_TXT_PUBLISHER_LINE).trim()) {
+    return res.send(String(process.env.ADS_TXT_PUBLISHER_LINE).trim() + '\n');
   }
   if (fs.existsSync(ADS_TXT_FILE)) {
     return res.sendFile(ADS_TXT_FILE);
   }
-  const fallbackLine = process.env.ADS_TXT_PUBLISHER_LINE || 'google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0';
-  return res.send(fallbackLine + '\n');
+  return res.send('google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0\n');
 });
 
 // Block direct unauthenticated access to `.map`, `.bak`, `.env`, or hidden dotfiles (#22)
@@ -264,9 +261,6 @@ function getDefaultCatalog() {
       baseHistoricalClients: 0,
       bookingEnabled: true,
       blockedDates: [],
-      adsTxtContent: process.env.ADS_TXT_PUBLISHER_LINE || 'google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0',
-      adsenseClientId: '',
-      googleSiteVerification: '',
       workingHours: [
         { key: 'mon', dayAr: 'الإثنين', dayFr: 'Lundi', dayMa: 'Tnin', hoursAr: '11:00 صباحاً — 10:00 ليلاً', hoursFr: '11h00 — 22h00', hoursMa: '11:00 Sba7 — 22:00 Lil', isOpen: true },
         { key: 'tue', dayAr: 'الثلاثاء', dayFr: 'Mardi', dayMa: 'Tlat', hoursAr: '11:00 صباحاً — 10:00 ليلاً', hoursFr: '11h00 — 22h00', hoursMa: '11:00 Sba7 — 22:00 Lil', isOpen: true },
@@ -325,9 +319,6 @@ function loadStore() {
       }
       if (!parsed.settings) {
         parsed.settings = { ...defaults.settings };
-        upgraded = true;
-      } else if (parsed.settings.adsTxtContent === undefined) {
-        parsed.settings.adsTxtContent = defaults.settings.adsTxtContent;
         upgraded = true;
       }
       if (!Array.isArray(parsed.services)) { parsed.services = defaults.services; upgraded = true; }
@@ -1070,7 +1061,7 @@ app.put('/api/admin/settings', requireAdmin, (req, res) => {
     'heroTitleStartFr', 'heroTitleStartMa', 'heroSubtitleAr', 'heroSubtitleFr',
     'heroSubtitleMa', 'storeTitleAr', 'storeTitleFr', 'storeTitleMa', 'storeSubtitleAr',
     'storeSubtitleFr', 'storeSubtitleMa', 'heroImage', 'vibeCards', 'faqItems',
-    'telegramEnabled', 'telegramChatId', 'adsTxtContent', 'adsenseClientId', 'googleSiteVerification'
+    'telegramEnabled', 'telegramChatId'
   ];
 
   allowed.forEach(k => {
@@ -1082,13 +1073,6 @@ app.put('/api/admin/settings', requireAdmin, (req, res) => {
   // Only update telegramBotToken if admin typed a new unmasked token
   if (body.telegramBotToken !== undefined && !String(body.telegramBotToken).startsWith('••••')) {
     store.settings.telegramBotToken = cleanText(body.telegramBotToken, 120);
-  }
-
-  // Persist ads.txt onto disk as well so static/CDN edge servers also serve the updated ads.txt!
-  if (body.adsTxtContent !== undefined) {
-    try {
-      fs.writeFileSync(ADS_TXT_FILE, String(body.adsTxtContent).trim() + '\n', 'utf8');
-    } catch (_) {}
   }
 
   saveStore(store);
